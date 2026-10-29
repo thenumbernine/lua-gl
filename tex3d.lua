@@ -12,24 +12,27 @@ local GLTex3D = GLTex:subclass()
 GLTex3D.target = gl.GL_TEXTURE_3D
 
 function GLTex3D:create(args)
-	self.target = args.target
-	self.level = args.level	-- TODO store? really?
-	self.width = args.width
-	self.height = args.height
-	self.depth = args.depth
-	self.border = args.border
-	self.data = args.data
-	self.immutable = args.immutable
+	if args then
+		self.target = args.target
+		self.level = args.level	-- TODO store? really?
+		self.width = args.width
+		self.height = args.height
+		self.depth = args.depth
+		self.border = args.border
+		self.data = args.data
+		self.immutable = args.immutable
 
-	-- TODO this is duplicated here and gl/tex1d.lua, gl/tex2d.lua
-	self.internalFormat = args.internalFormat
-	local formatInfo = GLTex.formatInfoForInternalFormat[self.internalFormat]
-	-- if these aren't provided then fall back on the self.internalFormat's formatInfo's .types[1] and .format
-	self.format = args.format or (formatInfo and formatInfo.format)
-	self.type = args.type or (formatInfo and formatInfo.types[1] or error("args.type not provided, and couldn't find GLTex.formatInfoForInternalFormat["..tostring(self.internalFormat).."]"))
+		-- TODO this is duplicated here and gl/tex1d.lua, gl/tex2d.lua
+		self.internalFormat = args.internalFormat
+		local formatInfo = GLTex.formatInfoForInternalFormat[self.internalFormat]
+		-- if these aren't provided then fall back on the self.internalFormat's formatInfo's .types[1] and .format
+		self.format = args.format or (formatInfo and formatInfo.format)
+		self.type = args.type or (formatInfo and formatInfo.types[1] or error("args.type not provided, and couldn't find GLTex.formatInfoForInternalFormat["..tostring(self.internalFormat).."]"))
+
+		self.levels = args.levels	-- needs how many up front
+	end
 
 	if self.immutable then
-		self.levels = args.levels	-- needs how many up front
 		gl.glTexStorage3D(
 			self.target,
 			self.levels or 1,
