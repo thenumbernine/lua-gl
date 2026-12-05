@@ -70,28 +70,21 @@ function App:initGL(...)
 			local quad = table()
 			for bit1 = 0,1 do	-- v texcoord
 				for bit0 = 0,1 do	-- u texcoord
-					local i2 = bit.bor(
-						bit.bxor(bit0, bit1, bit2),
-						bit.lshift(bit1, 1),
-						bit.lshift(bit2, 2)
-					)
+					local i2 = (bit0 ~ bit1 ~ bit2) | (bit1 << 1) | (bit2 << 2)
 					-- now rotate i2 by dim
 					--[=[
-					local i = bit.bor(
-						bit.lshift(bit.band(1, i2), (dim+0)%3),
-						bit.lshift(bit.band(1, bit.rshift(i2, 1)), (dim+1)%3),
-						bit.lshift(bit2, (dim+2)%3)
+					local i =
+						((1 & i2) << ((dim + 0)%3))
+						| ((1 & (i2 >> 1)) << ((dim + 1)%3))
+						| (bit2 << ((dim + 2)%3))
 					)
 					--]=]
 					-- [=[
-					local i = bit.band(7, bit.bor(
-						bit.lshift(i2, dim),
-						bit.rshift(i2, 3 - dim)
-					))
+					local i = 7 & ((i2 << dim) | (i2 >> (3 - dim)))
 					--]=]
-					local x = bit.band(1, i)
-					local y = bit.band(1, bit.rshift(i, 1))
-					local z = bit.band(1, bit.rshift(i, 2))
+					local x = 1 & i
+					local y = 1 & (i >> 1)
+					local z = 1 & (i >> 2)
 					quad:insert{s*(x*2-1),s*(y*2-1),s*(z*2-1)}
 				end
 			end
@@ -105,9 +98,9 @@ function App:initGL(...)
 	for _,face in ipairs(cubeFaces) do
 		local quad = table()
 		for _,i in ipairs(face) do
-			local x = bit.band(i, 1)
-			local y = bit.band(bit.rshift(i, 1), 1)
-			local z = bit.band(bit.rshift(i, 2), 1)
+			local x = i & 1
+			local y = (i >> 1) & 1
+			local z = (i >> 2) & 1
 			quad:insert{s*(x*2-1),s*(y*2-1),s*(z*2-1)}
 		end
 		for _,i in ipairs{1,2,4,4,2,3} do
@@ -161,7 +154,7 @@ end
 
 function App:update(...)
 	App.super.update(self, ...)
-	gl.glClear(bit.bor(gl.GL_COLOR_BUFFER_BIT, gl.GL_DEPTH_BUFFER_BIT))
+	gl.glClear(gl.GL_COLOR_BUFFER_BIT | gl.GL_DEPTH_BUFFER_BIT)
 	self.cubeObj:draw()
 end
 

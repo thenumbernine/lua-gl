@@ -199,7 +199,7 @@ end
 local triScaleTime = 1
 function App:update()
 	App.super.update(self)
-	gl.glClear(bit.bor(gl.GL_COLOR_BUFFER_BIT, gl.GL_DEPTH_BUFFER_BIT))
+	gl.glClear(gl.GL_COLOR_BUFFER_BIT | gl.GL_DEPTH_BUFFER_BIT)
 
 	local dt = 5 * (timer.getTime() - triScaleTime)
 	self.globj:draw{

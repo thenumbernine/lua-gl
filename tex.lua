@@ -446,8 +446,8 @@ function GLTex.rupowoftwo(x)
 	local u = 1
 	x = x - 1
 	while x > 0 do
-		x = bit.rshift(x,1)
-		u = bit.lshift(u,1)
+		x = x >> 1
+		u = u << 1
 	end
 	return u
 end

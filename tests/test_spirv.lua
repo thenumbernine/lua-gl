@@ -236,7 +236,7 @@ function App:update()
 	App.super.update(self)
 
 	gl.glClearColor(0,0,1,1)
-	gl.glClear(bit.bor(gl.GL_COLOR_BUFFER_BIT, gl.GL_DEPTH_BUFFER_BIT))
+	gl.glClear(gl.GL_COLOR_BUFFER_BIT | gl.GL_DEPTH_BUFFER_BIT)
 
 	if self.vertexUniformBuf then
 		-- using uniform-blocks:
