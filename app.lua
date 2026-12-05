@@ -9,7 +9,7 @@ local GLApp = SDLApp:subclass()
 
 GLApp.title = "OpenGL App"
 
-GLApp.sdlCreateWindowFlags = bit.bor(GLApp.sdlCreateWindowFlags, sdl.SDL_WINDOW_OPENGL)
+GLApp.sdlCreateWindowFlags = GLApp.sdlCreateWindowFlags | sdl.SDL_WINDOW_OPENGL
 
 -- change these during init, at least before sdlGLSetAttributes or initWindow is called
 -- set them to nil in the class to skip setting them
@@ -23,7 +23,7 @@ GLApp.sdlGlAttrs = {
 }
 function GLApp:sdlGLSetAttributes()
 	if self.gldebug then
-		self.sdlGlAttrs[sdl.SDL_GL_CONTEXT_FLAGS] = bit.bor(self.sdlGlAttrs[sdl.SDL_GL_CONTEXT_FLAGS] or 0, sdl.SDL_GL_CONTEXT_DEBUG_FLAG)
+		self.sdlGlAttrs[sdl.SDL_GL_CONTEXT_FLAGS] = (self.sdlGlAttrs[sdl.SDL_GL_CONTEXT_FLAGS] or 0) | sdl.SDL_GL_CONTEXT_DEBUG_FLAG
 	end
 
 	-- alright the next block *could* be done to sdlGlAttrs,
@@ -66,7 +66,7 @@ function GLApp:sdlGLSetAttributes()
 			self.sdlGlAttrs[sdl.SDL_GL_CONTEXT_MINOR_VERSION] = 1
 			self.sdlGlAttrs[sdl.SDL_GL_CONTEXT_PROFILE_MASK] = sdl.SDL_GL_CONTEXT_PROFILE_CORE
 			self.sdlGlAttrs[sdl.SDL_GL_ACCELERATED_VISUAL] = 1
-			self.sdlGlAttrs[sdl.SDL_GL_CONTEXT_FLAGS] = bit.bor(self.sdlGlAttrs[sdl.SDL_GL_CONTEXT_FLAGS] or 0, sdl.SDL_GL_CONTEXT_FORWARD_COMPATIBLE_FLAG)
+			self.sdlGlAttrs[sdl.SDL_GL_CONTEXT_FLAGS] = (self.sdlGlAttrs[sdl.SDL_GL_CONTEXT_FLAGS] or 0) | sdl.SDL_GL_CONTEXT_FORWARD_COMPATIBLE_FLAG
 			--]=]
 		elseif loaded2 then
 			--[=[ Using OSX framework GL 2.0
@@ -75,7 +75,7 @@ function GLApp:sdlGLSetAttributes()
 			-- Doesn't really need these, it runs fine as-is:
 			self.sdlGlAttrs[sdl.SDL_GL_CONTEXT_MAJOR_VERSION] = 2
 			self.sdlGlAttrs[sdl.SDL_GL_CONTEXT_MINOR_VERSION] = 0
-			self.sdlGlAttrs[sdl.SDL_GL_CONTEXT_FLAGS] = bit.bor(self.sdlGlAttrs[sdl.SDL_GL_CONTEXT_FLAGS] or 0, sdl.SDL_GL_CONTEXT_FORWARD_COMPATIBLE_FLAG)
+			self.sdlGlAttrs[sdl.SDL_GL_CONTEXT_FLAGS] = (self.sdlGlAttrs[sdl.SDL_GL_CONTEXT_FLAGS] or 0) | sdl.SDL_GL_CONTEXT_FORWARD_COMPATIBLE_FLAG
 			self.sdlGlAttrs[sdl.SDL_GL_ACCELERATED_VISUAL] = 1
 			--]=]
 		elseif loadedES then
